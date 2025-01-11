@@ -1,3 +1,4 @@
+#include "lemlib/api.hpp" // IWYU pragma: keep
 #include "../include/main.h"
 #include "subystems/Drivetrain.hpp"
 #include "subystems/Lift.hpp"
