@@ -97,6 +97,9 @@ void opcontrol() {
             subsystem->periodic();
         }
 
+        int x = 5;
+        // epic test
+
         // Delay the loop to prevent the CPU from being overwhelmed
         pros::delay(20);
     }
