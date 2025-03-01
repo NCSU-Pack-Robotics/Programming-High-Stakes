@@ -12,6 +12,7 @@ class ResetLift : public Command {
     void periodic() override;
     void shutdown() override;
     bool is_complete() override;
+    std::string id() override;
 
 private:
     /** A reference to the lift motor */

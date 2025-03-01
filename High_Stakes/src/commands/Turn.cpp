@@ -30,3 +30,7 @@ void Turn::shutdown() {
 bool Turn::is_complete() {
     return this->done;
 }
+
+std::string Turn::id() {
+    return "Turn";
+}

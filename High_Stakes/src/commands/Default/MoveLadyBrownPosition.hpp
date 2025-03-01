@@ -10,6 +10,7 @@ public:
     void periodic() override;
     void shutdown() override;
     bool is_complete() override;
+    std::string id() override;
 
 private:
     LadyBrown& lady_brown = AbstractSubsystem::get_instance<LadyBrown>();

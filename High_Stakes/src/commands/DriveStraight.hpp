@@ -15,6 +15,8 @@ class DriveStraight : public Command {
     /** Amount of error to allow in the distance driven. */
     double tolerance;
 
+    std::string id() override;
+
 public:
     /**
      * Constructor for the DriveStraight command.

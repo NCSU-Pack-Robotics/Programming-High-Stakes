@@ -45,6 +45,9 @@ public:
      * If no follow up is needed, return nullptr.
      */
     // virtual std::unique_ptr<Command> follow_up();
+
+    virtual std::string id() = 0;
+    virtual std::string toString();
 };
 
 /**
@@ -96,6 +99,11 @@ public:
      * The function is complete when all commands in the chain have been completed and removed.
      */
     bool is_complete() override;
+    std::string toString() override;
+
+    /**
+     * Returns the id from each command in the list.
+     */
 
 private:
     /** The queue of commands to run. */
@@ -152,8 +160,9 @@ public:
      * The function is complete when all commands in the list have been completed.
      */
     bool is_complete() override;
+    std::string toString() override;
 
-private:
+   private:
     /** The list of commands to run. */
     std::vector<std::unique_ptr<Command>> commands;
 };
@@ -165,6 +174,9 @@ public:
 
     /** Constructor that allows for a function to be passed as the execute method */
     InstantCommand(std::unique_ptr<std::function<void()>> executeFunction);
+
+    /** Returns the id of the Instant Command */
+    std::string toString() override;
 
     /** Returns true because InstantCommands only run once */
     bool is_complete() override;

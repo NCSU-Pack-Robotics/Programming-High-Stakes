@@ -24,7 +24,9 @@ void LadyBrownLoadingLiftReverse::shutdown() {
 
 }
 
-
+std::string LadyBrownLoadingLiftReverse::id() {
+    return "Lady Brown Loading Lift Reverse";
+}
 
 
 

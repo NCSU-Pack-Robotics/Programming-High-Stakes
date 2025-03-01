@@ -26,6 +26,7 @@ class PurePursuit : public Command {
     /** The distance between the robot and the lookahead point. */
     double lookahead = Constants::PathFollowing::LOOKAHEAD_DISTANCE;
 
+    std::string id() override;
 public:
     /**
     * Constructor for the PurePursuit command.

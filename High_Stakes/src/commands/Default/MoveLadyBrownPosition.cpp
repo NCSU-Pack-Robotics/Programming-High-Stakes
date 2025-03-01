@@ -20,7 +20,9 @@ void MoveLadyBrownPosition::shutdown() {
 
 }
 
-
+std::string MoveLadyBrownPosition::id() {
+    return "Move Lady Brown Position";
+}
 
 
 

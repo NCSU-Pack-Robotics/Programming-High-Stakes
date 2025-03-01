@@ -1,4 +1,5 @@
 #include "Command.hpp"
+#include <sstream>
 
 void Command::run() {
     // On first loop, run initialization
@@ -14,6 +15,10 @@ void Command::run() {
     }
 }
 
+std::string Command::toString() {
+    return "Command ID: " + this->id();
+}
+
 ChainCommand::ChainCommand(std::initializer_list<std::unique_ptr<Command>> commands) {
     // Initialize the queue
     command_queue = std::queue<std::unique_ptr<Command>>();
@@ -23,6 +28,8 @@ ChainCommand::ChainCommand(std::initializer_list<std::unique_ptr<Command>> comma
         // cast away to `const`, and move the command to the queue
         command_queue.push(std::move(const_cast<std::unique_ptr<Command>&> (command)));
     }
+
+
 }
 
 void ChainCommand::add_command(std::unique_ptr<Command> command) {
@@ -55,6 +62,16 @@ void ChainCommand::periodic() {
 
 bool ChainCommand::is_complete() {
     return command_queue.empty();
+}
+
+std::string ChainCommand::toString() {
+    std::stringstream ss;
+    ss << this->id() << ": ";
+    for (int i = 0; i < command_queue.size(); i++) {
+        ss << command_queue.front()->id() << " | ";
+        command_queue.pop();
+    }
+    return ss.str();
 }
 
 ParallelCommand::ParallelCommand(std::initializer_list<std::unique_ptr<Command>> commands) {
@@ -112,6 +129,16 @@ bool ParallelCommand::is_complete() {
     return commands.empty();
 }
 
+std::string ParallelCommand::toString() {
+    std::stringstream ss;
+    ss << this->id() << ": [";
+    for (const auto command : commands) {
+        ss << command->toString() << " | ";
+    }
+    ss << "]";
+    return ss.str();
+}
+
 void InstantCommand::initialize() {
     this->execute();
 }
@@ -133,4 +160,8 @@ void InstantCommand::periodic() {
 
 InstantCommand::InstantCommand(std::unique_ptr<std::function<void()>> executeFunction) {
     this->executeFunction = std::move(executeFunction);
+}
+
+std::string InstantCommand::toString() {
+    return this->Command::toString();
 }

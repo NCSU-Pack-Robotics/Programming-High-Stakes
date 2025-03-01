@@ -5,4 +5,5 @@ public:
     NextLadyBrownPosition();
 protected:
     void execute() override;
+    std::string id() override;
 };

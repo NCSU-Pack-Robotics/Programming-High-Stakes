@@ -3,6 +3,7 @@
 class ToggleArm : public InstantCommand {
 public:
     ToggleArm();
+    std::string id() override;
 protected:
     void execute() override;
 };

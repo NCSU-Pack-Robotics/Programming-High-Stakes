@@ -10,6 +10,7 @@ public:
     void periodic() override;
     void shutdown() override;
     bool is_complete() override;
+    std::string id() override;
 private:
     Lift& lift = AbstractSubsystem::get_instance<Lift>();
     /** The degree the lift starts at */

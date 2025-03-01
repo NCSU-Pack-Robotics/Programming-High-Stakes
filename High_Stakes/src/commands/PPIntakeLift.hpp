@@ -19,6 +19,8 @@ public:
 
     void shutdown() override;
 
+    std::string id() override;
+
 private:
     /** The subsystems used by this command. */
 
