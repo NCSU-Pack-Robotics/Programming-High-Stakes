@@ -15,7 +15,7 @@ void Command::run() {
     }
 }
 
-std::string Command::toString() {
+std::string Command::toString(bool id) {
     return "Command ID: " + this->id();
 }
 
@@ -64,11 +64,11 @@ bool ChainCommand::is_complete() {
     return command_queue.empty();
 }
 
-std::string ChainCommand::toString() {
+std::string ChainCommand::toString(bool id) {
     std::stringstream ss;
     ss << this->id() << ": ";
     for (int i = 0; i < command_queue.size(); i++) {
-        ss << command_queue.front()->id() << " | ";
+        ss << command_queue.front()->toString() << " | ";
         command_queue.pop();
     }
     return ss.str();
@@ -129,7 +129,7 @@ bool ParallelCommand::is_complete() {
     return commands.empty();
 }
 
-std::string ParallelCommand::toString() {
+std::string ParallelCommand::toString(bool id) {
     std::stringstream ss;
     ss << this->id() << ": [";
     for (const auto command : commands) {
@@ -162,6 +162,6 @@ InstantCommand::InstantCommand(std::unique_ptr<std::function<void()>> executeFun
     this->executeFunction = std::move(executeFunction);
 }
 
-std::string InstantCommand::toString() {
+std::string InstantCommand::toString(bool id) {
     return this->Command::toString();
 }

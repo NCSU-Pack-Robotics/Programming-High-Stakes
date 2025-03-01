@@ -49,7 +49,7 @@ public:
     virtual std::string id() = 0;
 
    /** Returns the ID of the command */
-    virtual std::string toString();
+    virtual std::string toString(bool id = false);
 };
 
 /**
@@ -103,7 +103,7 @@ public:
     bool is_complete() override;
 
     /** Returns a list of the ids of the commands in the list. */
-    std::string toString() override;
+    std::string toString(bool id) override;
 
     /**
      * Returns the id from each command in the list.
@@ -166,7 +166,7 @@ public:
     bool is_complete() override;
 
     /** Returns a list of the ids of the commands in the list. */
-    std::string toString() override;
+    std::string toString(bool id) override;
 
    private:
     /** The list of commands to run. */
@@ -182,7 +182,7 @@ public:
     InstantCommand(std::unique_ptr<std::function<void()>> executeFunction);
 
     /** Returns the id of the Instant Command */
-    std::string toString() override;
+    std::string toString(bool id) override;
 
     /** Returns true because InstantCommands only run once */
     bool is_complete() override;
