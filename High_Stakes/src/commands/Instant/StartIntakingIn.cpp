@@ -11,3 +11,7 @@ void StartIntakingIn::execute() {
 
     intake.set_drive_power(Constants::Controller::MotorSpeeds::INTAKE_INWARDS);
 }
+
+std::string StartIntakingIn::id() {
+    return "Start Intaking In";
+}

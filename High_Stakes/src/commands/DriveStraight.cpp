@@ -47,3 +47,7 @@ void DriveStraight::shutdown() {
 bool DriveStraight::is_complete() {
     return this->done;
 }
+
+std::string DriveStraight::id() {
+    return "Drive Straight";
+}

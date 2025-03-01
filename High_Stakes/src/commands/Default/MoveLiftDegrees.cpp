@@ -34,7 +34,9 @@ void MoveLiftDegrees::shutdown() {
     lift.brake();
 }
 
-
+std::string MoveLiftDegrees::id() {
+    return "Move Lift Degrees";
+}
 
 
 

@@ -10,3 +10,7 @@ void ToggleClamp::execute() {
 
     clamp.toggle();
 }
+
+std::string ToggleClamp::id() {
+    return "Toggle Clamp";
+}

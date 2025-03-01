@@ -29,5 +29,7 @@ void ResetLift::shutdown() {
 
 }
 
-
+std::string ResetLift::id() {
+    return "Reset Lift";
+}
 

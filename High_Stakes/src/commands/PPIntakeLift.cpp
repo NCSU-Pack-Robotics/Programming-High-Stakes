@@ -18,3 +18,7 @@ void PPIntakeLift::shutdown() {
     lift.brake();
     intake.brake();
 }
+
+std::string PPIntakeLift::id() {
+    return "PP Intake Lift";
+}

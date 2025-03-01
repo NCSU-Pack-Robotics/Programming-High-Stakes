@@ -11,3 +11,7 @@ void StopIntaking::execute() {
 
     intake.set_drive_power(0);
 }
+
+std::string StopIntaking::id() {
+    return "Stop Intaking";
+}

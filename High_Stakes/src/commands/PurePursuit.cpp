@@ -209,3 +209,7 @@ void PurePursuit::shutdown() {
 bool PurePursuit::is_complete() {
     return this->done;
 }
+
+std::string PurePursuit::id() {
+    return "Pure Pursuit";
+}

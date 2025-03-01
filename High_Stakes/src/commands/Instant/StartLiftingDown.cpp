@@ -17,3 +17,7 @@ void StartLiftingDown::execute() {
     }
     lift.set_drive_power(speed);
 }
+
+std::string StartLiftingDown::id() {
+    return "Start Lifting Down";
+}

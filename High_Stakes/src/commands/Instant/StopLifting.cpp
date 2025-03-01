@@ -10,3 +10,7 @@ void StopLifting::execute() {
 
     lift.set_drive_power(0);
 }
+
+std::string StopLifting::id() {
+    return "Stop Lifting";
+}

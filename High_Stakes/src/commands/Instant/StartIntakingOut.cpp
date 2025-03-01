@@ -13,3 +13,6 @@ void StartIntakingOut::execute() {
     intake.set_drive_power(Constants::Controller::MotorSpeeds::INTAKE_OUTWARDS);
 }
 
+std::string StartIntakingOut::id() {
+    return "Start Intaking Out";
+}

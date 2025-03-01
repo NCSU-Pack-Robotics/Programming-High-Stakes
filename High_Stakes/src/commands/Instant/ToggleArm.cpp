@@ -10,3 +10,7 @@ void ToggleArm::execute() {
 
     arm.toggle();
 }
+
+std::string ToggleArm::id() {
+    return "Toggle Arm";
+}

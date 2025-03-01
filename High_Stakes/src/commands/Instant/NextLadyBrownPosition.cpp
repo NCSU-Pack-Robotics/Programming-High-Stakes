@@ -10,3 +10,7 @@ void NextLadyBrownPosition::execute() {
     
     lady_brown.next_position();
 }
+
+std::string NextLadyBrownPosition::id() {
+    return "Next Lady Brown Position";
+}
