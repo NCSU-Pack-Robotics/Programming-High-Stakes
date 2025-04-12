@@ -7,26 +7,6 @@
  * Motors, sensors, and other devices should be declared here.
  */
 namespace Ports {
-    //TODO: Change ports to competition robot ports
-  
-    // Note: negative values reverse the motor's direction
-
-    // These ports are for the non-competition robot
-    // /** Port of the left front drive motor */
-    // constexpr std::int8_t LEFT_FRONT_MOTOR_PORT = -11;
-    // /** Port of the left back drive motor */
-    // constexpr std::int8_t LEFT_BACK_MOTOR_PORT = -19;
-    // /** Port of the left middle drive motor */
-    // constexpr std::int8_t LEFT_MIDDLE_MOTOR_PORT = ;
-    // /** Port of the right front drive motor */
-    // constexpr std::int8_t RIGHT_FRONT_MOTOR_PORT = 2;
-    // /** Port of the right back drive motor */
-    // constexpr std::int8_t RIGHT_BACK_MOTOR_PORT = 21;
-    // /** Port of the right middle drive motor */
-    // constexpr std::int8_t RIGHT_MIDDLE_MOTOR_PORT = ;
-
-    // These ports are for the competition robot
-
     #if THINK
 
     /** Port of the left first front motor */
@@ -86,6 +66,13 @@ namespace Ports {
     constexpr std::int8_t RIGHT_BACK2_MOTOR_PORT = -17;
     /** Port of the right first back motor */
     constexpr std::int8_t RIGHT_BACK1_MOTOR_PORT = 19;
+
+    // TODO: Ensure these rotation ports are correct:
+
+    /** Port of the left rotation sensor */
+    constexpr std::int8_t LEFT_ROTATION_SENSOR_PORT = 20;
+    /** Port of the right rotation sensor */
+    constexpr std::int8_t RIGHT_ROTATION_SENSOR_PORT = 21;
 
     /** Port of the lift motor */
     constexpr std::int8_t LIFT_MOTOR_PORT = 15;
