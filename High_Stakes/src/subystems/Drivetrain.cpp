@@ -15,9 +15,7 @@ Drivetrain::Drivetrain() : AbstractSubsystem() {
     this->braking = false;
     this->direction = FORWARDS;
     this->drive_type = Constants::DriveType::VOLTAGE;
-}
 
-void Drivetrain::initialize() {
     // Initialize motor objects:
     left_front1 = std::make_unique<pros::Motor>(Ports::LEFT_FRONT1_MOTOR_PORT,
                                                pros::v5::MotorGears::blue,
@@ -55,20 +53,23 @@ void Drivetrain::initialize() {
              right_front1->get_gearing(),
              right_front1->get_encoder_units());
 
+    // Construct initial pose
+    Pose initial_pose = {Constants::Initial::Pose::INITIAL_X,
+                         Constants::Initial::Pose::INITIAL_Y,
+                         Constants::Initial::Pose::INITIAL_HEADING};
+
+    // Initialize odometry
+    odometry = std::make_unique<OdometryArc>(initial_pose);
+}
+
+void Drivetrain::initialize() {
+
     // Set all positions to 0
     left_motors->tare_position_all();
     right_motors->tare_position_all();
 
     reversing = false;
     braking = false;
-
-    // Construct initial pose
-    Pose initial_pose = {Constants::Initial::Pose::INITIAL_X,
-                         Constants::Initial::Pose::INITIAL_Y,
-                         Constants::Initial::Pose::INITIAL_HEADING};
-
-    // Initialize calculate
-    odometry = std::make_unique<OdometryArc>(initial_pose);
 }
 
 void Drivetrain::periodic() {
@@ -168,11 +169,13 @@ bool Drivetrain::set_braking(const bool braking) {
 void Drivetrain::brake_now() {
     left_motors->set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
     right_motors->set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
+
     // Clear old velocities
     left_drive_power = 0;
     right_drive_power = 0;
     right_drive_voltage = 0;
     left_drive_voltage = 0;
+
     // set braking
     left_motors->brake();
     right_motors->brake();
