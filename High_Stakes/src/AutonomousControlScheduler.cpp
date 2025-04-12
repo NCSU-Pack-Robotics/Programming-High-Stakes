@@ -79,3 +79,7 @@ void AutonomousControlScheduler::initialize() {
 void AutonomousControlScheduler::shutdown() {
     drivetrain.brake();
 }
+
+std::string AutonomousControlScheduler::id() {
+    return "AutonomousControlScheduler";
+}

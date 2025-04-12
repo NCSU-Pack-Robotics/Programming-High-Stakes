@@ -23,6 +23,8 @@ public:
 
     void shutdown() override;
 
+    std::string id() override;
+
 private:
     /** An instance of the controller */
     pros::Controller controller = pros::Controller{pros::E_CONTROLLER_MASTER};

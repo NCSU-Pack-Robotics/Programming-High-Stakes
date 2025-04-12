@@ -63,3 +63,7 @@ void DriverControlScheduler::periodic() {
 void DriverControlScheduler::shutdown() {
     // Does nothing
 }
+
+std::string DriverControlScheduler::id() {
+    return "DriverControlScheduler";
+}

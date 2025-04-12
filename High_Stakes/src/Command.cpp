@@ -15,7 +15,11 @@ void Command::run() {
     }
 }
 
+
 std::string Command::toString(bool id) {
+    if (id) {
+        return "Command ID: InstantCommand";
+    }
     return "Command ID: " + this->id();
 }
 
@@ -132,8 +136,8 @@ bool ParallelCommand::is_complete() {
 std::string ParallelCommand::toString(bool id) {
     std::stringstream ss;
     ss << this->id() << ": [";
-    for (const auto command : commands) {
-        ss << command->toString() << " | ";
+    for (int i = 0; i < commands.size(); i++) {
+        ss << commands.at(i)->toString() << " | ";
     }
     ss << "]";
     return ss.str();
@@ -165,3 +169,5 @@ InstantCommand::InstantCommand(std::unique_ptr<std::function<void()>> executeFun
 std::string InstantCommand::toString(bool id) {
     return this->Command::toString();
 }
+
+

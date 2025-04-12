@@ -2,6 +2,8 @@
 
 #include <queue>
 #include "main.h"
+#include <iostream>
+#include <stdexcept>
 
 /**
  * A command is a thing the robot can do. They are intended to build off of each other,
@@ -45,8 +47,8 @@ public:
      * If no follow up is needed, return nullptr.
      */
     // virtual std::unique_ptr<Command> follow_up();
-
     virtual std::string id() = 0;
+
 
    /** Returns the ID of the command */
     virtual std::string toString(bool id = false);
@@ -104,6 +106,8 @@ public:
 
     /** Returns a list of the ids of the commands in the list. */
     std::string toString(bool id) override;
+
+    virtual std::string id();
 
     /**
      * Returns the id from each command in the list.
@@ -168,6 +172,8 @@ public:
     /** Returns a list of the ids of the commands in the list. */
     std::string toString(bool id) override;
 
+    //virtual std::string id();
+
    private:
     /** The list of commands to run. */
     std::vector<std::unique_ptr<Command>> commands;
@@ -200,6 +206,10 @@ public:
     /** The function that gets run. By default, it is set in the constructor,
      * but can be overwritten in child classes */
     virtual void execute();
+
+    virtual std::string id() {
+        return "InstantCommand";
+    };
 
 private:
     /** The execute function passed from the constructor */

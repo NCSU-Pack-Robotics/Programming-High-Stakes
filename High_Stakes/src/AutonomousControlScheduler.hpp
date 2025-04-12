@@ -19,6 +19,8 @@ public:
 
     void shutdown() override;
 
+    std::string id() override;
+
 private:
     /** A reference to the Drivetrain */
     Drivetrain& drivetrain = AbstractSubsystem::get_instance<Drivetrain>();
