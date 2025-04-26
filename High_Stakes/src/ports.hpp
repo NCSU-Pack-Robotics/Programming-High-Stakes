@@ -70,9 +70,9 @@ namespace Ports {
     // TODO: Ensure these rotation ports are correct:
 
     /** Port of the left rotation sensor */
-    constexpr std::int8_t LEFT_ROTATION_SENSOR_PORT = 20;
+    constexpr std::int8_t LEFT_ROTATION_SENSOR_PORT = 1;
     /** Port of the right rotation sensor */
-    constexpr std::int8_t RIGHT_ROTATION_SENSOR_PORT = 21;
+    constexpr std::int8_t RIGHT_ROTATION_SENSOR_PORT = -4;
 
     /** Port of the lift motor */
     constexpr std::int8_t LIFT_MOTOR_PORT = 15;
