@@ -80,7 +80,7 @@ public:
 
     /**
     * Get the pose of the robot.
-    * This is the result of odometer calculations.d
+    * This is the result of odometer calculations.
     * @return The pose of the robot.
     */
     Pose get_pose() const;

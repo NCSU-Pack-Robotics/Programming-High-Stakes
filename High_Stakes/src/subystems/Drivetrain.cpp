@@ -70,8 +70,11 @@ void Drivetrain::initialize() {
     // Set all positions to 0
     left_motors->tare_position_all();
     right_motors->tare_position_all();
+
     left_rotation_sensor->reset();
     right_rotation_sensor->reset();
+    left_rotation_sensor->reset_position();
+    right_rotation_sensor->reset_position();
 
     reversing = false;
     braking = false;
