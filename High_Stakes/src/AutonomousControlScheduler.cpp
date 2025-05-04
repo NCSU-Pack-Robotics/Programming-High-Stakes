@@ -11,9 +11,17 @@
 #include "subystems/Clamp.hpp"
 #include "subystems/LadyBrown.hpp"
 #include "subystems/Lift.hpp"
+#include "commands/Instant/StartIntakingIn.hpp"
+#include "commands/Instant/StartLiftingUp.hpp"
 
 // Global paths defined here
 ASSET(rushCenterFromLeft_txt)
+ASSET(pathPart0_txt);
+ASSET(pathPart1_txt);
+ASSET(pathPart2_txt);
+ASSET(pathPart3_txt);
+
+
 
 using namespace std;
 
@@ -26,35 +34,16 @@ AutonomousControlScheduler::AutonomousControlScheduler(): ChainCommand({}) {
 
     // Add commands to the chain here
     #if THINK
-    add_command_and(make_unique<DriveStraight>(42, 1.5)).
-    add_command_and(make_unique<ToggleArm>()).
-    add_command_and(make_unique<InstantCommand>(make_unique<function<void()>>([&] {pros::delay(250);}))).
-    add_command_and(make_unique<DriveStraight>(-35, 5)).
-    add_command_and(make_unique<ToggleArm>()).
-    add_command_and(make_unique<InstantCommand>(make_unique<function<void()>>([&] {pros::delay(350);}))).
-    add_command_and(make_unique<PurePursuit>(rushCenterFromLeft_txt)).
-    add_command_and(make_unique<ToggleArm>()).
-    add_command_and(make_unique<InstantCommand>(make_unique<function<void()>>([&] {pros::delay(250);}))).
-    add_command_and(make_unique<DriveStraight>(-20, 5)).
-    add_command_and(make_unique<ToggleArm>());
+    add_command_and(make_unique<StartIntakingIn>()).
+    add_command_and(make_unique<StartLiftingUp>()).
+    add_command_and(make_unique<PurePursuit>(pathPart0_txt)).
+    add_command_and(make_unique<SetReversed>(true)).
+    add_command_and(make_unique<PurePursuit>(pathPart1_txt)).
+    add_command_and(make_unique<ToggleClamp>());
 
 
     #elif DO
-    add_command_and(std::make_unique<InstantCommand>(std::make_unique<std::function<void()>>(
-        [&] { drivetrain.set_reversing(true); }))).
-    add_command_and(make_unique<PurePursuit>(pathPart0_txt)).
-    add_command_and(make_unique<InstantCommand>(make_unique<function<void()>>(
-        [&] { clamp.set_enabled(true); })));
-    add_command_and(std::make_unique<InstantCommand>(std::make_unique<std::function<void()>>(
-        [&] { drivetrain.set_reversing(false); }))).
-    add_command_and(make_unique<PPIntakeLift>(pathPart1_txt)).  // Follow path, intake, and lift ring
-    add_command_and(make_unique<PPIntakeLift>(pathPart2_txt)).
-    add_command_and(make_unique<PPIntakeLift>(pathPart3_txt)).
-    add_command_and(std::make_unique<InstantCommand>(std::make_unique<std::function<void()>>(
-        [&] { drivetrain.set_reversing(true); }))).
-    add_command_and(make_unique<PurePursuit>(pathPart4_txt));
-    add_command_and(make_unique<InstantCommand>(make_unique<function<void()>>(
-        [&] { clamp.set_enabled(false); })));
+    add_command_and(make_unique<PurePursuit>(pathPart0_txt));
 
 
     #endif

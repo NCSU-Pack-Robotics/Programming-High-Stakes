@@ -102,11 +102,11 @@ namespace Constants {
     namespace Initial::Pose {
         #if THINK
         /** The initial x position of the robot */
-        constexpr double INITIAL_X = 118;
+        constexpr double INITIAL_X = 0;
         /** The initial y position of the robot */
-        constexpr double INITIAL_Y = 90;
+        constexpr double INITIAL_Y = 0;
         /** The initial heading of the robot */
-        constexpr double INITIAL_HEADING = -26.25;
+        constexpr double INITIAL_HEADING = 5.7953657812;
 
         #elif DO
         /** The initial x position of the robot */
