@@ -37,7 +37,7 @@ AutonomousControlScheduler::AutonomousControlScheduler(): ChainCommand({}) {
     add_command(make_unique<DriveStraight>(-36, 5));  // Pull first goal back
     add_command(make_unique<ToggleArm>());
     add_command(make_unique<DriveStraight>(-25, 5, 3));  // Slam into the wall
-    add_command(make_unique<InstantCommand>(make_unique<function<void()>>([&] {drivetrain.set_pose(Pose(133.41, 43.38, M_PI)); })));  // Reset pose to match the wall
+    add_command(make_unique<InstantCommand>(make_unique<function<void()>>([&] {drivetrain.set_pose(Pose(63.205, -26.825, M_PI)); })));  // Reset pose to match the wall
     add_command(make_unique<PurePursuit>(alignForGoal_txt, 3.5));
     add_command(make_unique<InstantCommand>(make_unique<function<void()>>([&] {
         drivetrain.set_reversing(true);

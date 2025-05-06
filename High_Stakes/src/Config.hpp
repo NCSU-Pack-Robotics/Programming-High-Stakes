@@ -101,9 +101,9 @@ namespace Constants {
     namespace Initial::Pose {
         #if THINK
         /** The initial x position of the robot */
-        constexpr double INITIAL_X = 118.36;
+        constexpr double INITIAL_X = 48.155;
         /** The initial y position of the robot */
-        constexpr double INITIAL_Y = 51.49;
+        constexpr double INITIAL_Y = -18.715;
         /** The initial heading of the robot */
         constexpr double INITIAL_HEADING = 3.52120177;
 
