@@ -21,6 +21,7 @@ void Timer::stop() {
 double Timer::get_duration() const {
     // If the timer has not started, return a minimum value of 1e-9 (1 nanosecond)
     // Done to prevent division by zero
+    // my balls smell really bad -koray
     if (!this->started) {
         return 1e-9;
     }

@@ -64,6 +64,7 @@ AutonomousControlScheduler::AutonomousControlScheduler(): ChainCommand({}) {
     add_command(make_unique<ToggleClamp>());
     add_command(make_unique<DumbDriveStraight>(20, 0.75));  // Backup to better align
     add_command(make_unique<ToggleClamp>());
+    add_command(make_unique<InstantCommand>(make_unique<function<void()>>([&] {pros::delay(500);})));
     add_command(make_unique<LiftTime>(1));
     add_command(make_unique<InstantCommand>(make_unique<function<void()>>([&] {
         drivetrain.set_reversing(false);
@@ -79,11 +80,12 @@ AutonomousControlScheduler::AutonomousControlScheduler(): ChainCommand({}) {
     add_command(make_unique<ToggleClamp>());
     add_command(make_unique<InstantCommand>(make_unique<function<void()>>([&] {pros::delay(300);})));
     add_command(make_unique<ToggleClamp>());
-    add_command(make_unique<DumbDriveStraight>(20, 0.75));  // Backup to better align
+    add_command(make_unique<DumbDriveStraight>(15, 0.75));  // Backup to better align
     add_command(make_unique<ToggleClamp>());
+    add_command(make_unique<InstantCommand>(make_unique<function<void()>>([&] {pros::delay(500);})));
     add_command(make_unique<IntakeLiftTime>(2, 127, 127, 1));
     add_command(make_unique<DumbDriveStraight>(-40, 1));
-
+    add_command(make_unique<ToggleClamp>());
 
     #elif DO
     add_command(make_unique<DriveStraight>(40, 1.5, 3));
