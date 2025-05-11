@@ -110,8 +110,8 @@ AutonomousControlScheduler::AutonomousControlScheduler(): ChainCommand({}) {
     add_command(make_unique<PPIntake>(intake3SimpleDo_txt, 12, 11, 40));
     add_command(make_unique<InstantCommand>(make_unique<function<void()>>([&] {pros::delay(500);})));
     add_command(make_unique<IntakeTime>(1, 127, 1));
-    add_command(make_unique<TurnDegrees>(-82.5, 1, 1));
-    add_command(make_unique<DriveStraight>(-5.75, 0.5, 2));
+    add_command(make_unique<TurnDegrees>(-80, 1, 1));
+    add_command(make_unique<DriveStraight>(-7.75, 0.5, 2));
     add_command(make_unique<IntakeLiftTime>(3, 127, 127, 1));
     add_command(make_unique<MoveLadyBrownPosition>(LadyBrown::SCORE));
     add_command(make_unique<PurePursuit>(touchStakeSimpleDo_txt, 12, 5, 30));
