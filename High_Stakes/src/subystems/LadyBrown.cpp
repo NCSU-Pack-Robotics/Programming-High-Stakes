@@ -8,7 +8,6 @@ LadyBrown::LadyBrown() {
 
 void LadyBrown::initialize() {
     lb_motor = std::make_unique<pros::Motor>(Ports::LADYBROWN_MOTOR_PORT, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
-    lb_sensor = std::make_unique<pros::Rotation>(Ports::LADYBROWN_ROTATION_PORT);
 
     lb_motor->tare_position();
     lb_motor->move_velocity(0);
@@ -26,16 +25,9 @@ void LadyBrown::periodic() {
         return;
     }
 
-    int32_t curr_angle = lb_sensor->get_angle();
+    double curr_angle = lb_motor->get_position();
 
-    // return;
-
-    // prevent the angle from being read as 359 deg and trying to go backwards.
-    if (curr_angle > 35900 && curr_angle < 36000) {
-        curr_angle = 0;
-    }
-
-    const int32_t target_rotation = Positions[position_index].second;
+    const double target_rotation = Positions[position_index].second;
     const int32_t voltage = lb_pid.calculate(target_rotation - curr_angle);
     lb_motor->move_voltage(voltage);
 

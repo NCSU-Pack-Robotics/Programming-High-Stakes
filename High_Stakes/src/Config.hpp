@@ -87,7 +87,7 @@ namespace Constants {
      */
     namespace PID::LadyBrown::Position {
         /** PID Proportional coefficient for position calculations */
-        constexpr double Kp = 3.5;
+        constexpr double Kp = 50.0;
         /** PID Derivative coefficient for position calculations */
         constexpr double Kd = 0.0;
         /** PID Integral coefficient for position calculations */

@@ -24,17 +24,17 @@ public:
     enum Position { STOW, LOAD, ALIGN, SCORE };
 
     /** A map of the positions and their rotation in centidegrees */
-    std::array<std::pair<Position, int32_t>, 4> Positions{
+    std::array<std::pair<Position, double>, 4> Positions{
         #if THINK
-        std::pair{STOW, 150},
-        std::pair{LOAD, 2800},
-        std::pair{ALIGN, 11100},
-        std::pair{SCORE, 14000}
+        std::pair{STOW, 0.0},
+        std::pair{LOAD, 180.0},
+        std::pair{ALIGN, 550.0},
+        std::pair{SCORE, 690.0}
         #elif DO
-        std::pair{STOW, 100},
-        std::pair{LOAD, 3000},
-        std::pair{ALIGN, 10900},
-        std::pair{SCORE, 14500}
+        // std::pair{STOW, 100},
+        // std::pair{LOAD, 3000},
+        // std::pair{ALIGN, 10900},
+        // std::pair{SCORE, 14500}
         #endif
     };
 
@@ -56,8 +56,6 @@ public:
     bool set_killed(bool killed);
 
 private:
-    /** The rotation sensor for the LadyBrown */
-    std::unique_ptr<pros::Rotation> lb_sensor;
 
     /** The motor for the LadyBrown */
     std::unique_ptr<pros::Motor> lb_motor;
