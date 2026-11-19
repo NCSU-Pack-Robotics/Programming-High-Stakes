@@ -19,7 +19,7 @@ void DriverControlScheduler::initialize() {
 int32_t DriverControlScheduler::scale_power(const int32_t power, double scaling_factor) const {
     // https://www.desmos.com/calculator/arejdbcye3
     scaling_factor = std::clamp(scaling_factor, 0.0, 400.0);
-    int32_t scaled_power = std::abs(power) * std::exp((scaling_factor / 100 * std::log(127) / 127) * (std::abs(power) - 127));
+    auto scaled_power = static_cast<int32_t>(0.6 * std::abs(power) * std::exp((scaling_factor / 100 * std::log(127) / 127) * (std::abs(power) - 127)));
     // Needed because exponential function cannot produce negative numbers
     return power < 0 ? -scaled_power : scaled_power;
 }
